@@ -1,0 +1,3 @@
+dec0474b9930d086fede2ad4e1de96e5a470975ee9569b364312e043adc9dec3  steam-workshop-packer-v1.0.0-all.zip
+804906e50fff5af2f0107f40e382fcbb972bb97a252c17489fb4d9a1d96ab4c8  steam-workshop-packer-v1.0.0-win64.zip
+6f3ffe1eae0258b7bac43d3a94c6257f82c388fdf1de1059bc63a5652ebca3a9  steam-workshop-packer-v1.0.0-linux.tar.gz

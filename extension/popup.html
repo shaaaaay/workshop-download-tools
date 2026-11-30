@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Steam 创意工坊本地打包下载</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Steam 工坊本地打包</h1>
+      <span class="badge" id="extIdBadge" title="点击复制扩展 ID">ID: ...</span>
+    </header>
+
+    <section class="card">
+      <div class="card-title">本地助手状态</div>
+      <div id="hostStatus" class="status-text">检测中...</div>
+      <div id="sevenZipStatus" class="sub-text"></div>
+      <div id="librariesList" class="libraries-box"></div>
+      <button id="recheckBtn" type="button" class="btn btn-secondary">重新检测连接</button>
+    </section>
+
+    <section class="card">
+      <div class="card-title">打包与下载设置</div>
+
+      <label class="field">
+        <span>压缩格式</span>
+        <select id="defaultFormat">
+          <option value="zip">ZIP (.zip)</option>
+          <option value="7z">7Z (.7z)</option>
+        </select>
+      </label>
+
+      <div class="field">
+        <span>压缩强度</span>
+        <div class="knob-row">
+          <div
+            id="compressionKnob"
+            class="knob-control"
+            tabindex="0"
+            role="slider"
+            aria-label="压缩强度"
+            aria-valuemin="0"
+            aria-valuemax="9"
+            aria-valuenow="6"
+          >
+            <svg class="knob-svg" viewBox="0 0 80 80" width="68" height="68" aria-hidden="true">
+              <circle
+                class="knob-track"
+                cx="40"
+                cy="40"
+                r="30"
+                stroke-dasharray="141.37 188.50"
+                transform="rotate(135 40 40)"
+              />
+              <circle
+                id="knobArc"
+                class="knob-arc"
+                cx="40"
+                cy="40"
+                r="30"
+                stroke-dasharray="94.25 188.50"
+                transform="rotate(135 40 40)"
+              />
+              <circle class="knob-cap" cx="40" cy="40" r="21" />
+              <g id="knobDial" transform="rotate(45 40 40)">
+                <line class="knob-needle" x1="40" y1="40" x2="40" y2="23" />
+                <circle class="knob-dot" cx="40" cy="24" r="2.5" />
+              </g>
+            </svg>
+          </div>
+          <div class="knob-meta">
+            <div class="knob-readout">
+              <span id="knobLevelText" class="knob-level">Lv.6</span>
+              <span id="knobDescText" class="knob-desc">标准压缩</span>
+            </div>
+            <div class="knob-stepper">
+              <button id="knobDecBtn" type="button" class="step-btn" aria-label="降低压缩强度">-</button>
+              <span class="knob-hint">拖拽 / 滚轮 / 方向键 (0–9)</span>
+              <button id="knobIncBtn" type="button" class="step-btn" aria-label="提高压缩强度">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <label class="checkbox-field">
+        <input type="checkbox" id="saveAs">
+        <span>下载时弹出“另存为”对话框（取消则直接保存到 Edge 下载目录）</span>
+      </label>
+
+      <label class="checkbox-field">
+        <input type="checkbox" id="includeRootFolder">
+        <span>压缩包内包含工坊 ID 根目录（推荐）</span>
+      </label>
+
+      <label class="field">
+        <span>额外 Steam 库 / 工坊目录（每行一个绝对路径，可选）</span>
+        <textarea id="customPaths" rows="3" placeholder="D:\SteamLibrary&#10;/mnt/games/SteamLibrary"></textarea>
+      </label>
+
+      <div class="actions">
+        <span id="saveTip" class="save-tip">修改后自动保存</span>
+      </div>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

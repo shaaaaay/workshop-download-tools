@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Steam 创意工坊本地打包下载",
+  "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvix7fGm174tFJgksfSmh0cYstiLo37hrJU6tNgNvYpNZJHhP3x/4aUtU3YdB+9hcLfpy5Lj0Cd7GrizQtHPQvxw/g1u0GQJR1dP7g2wYFRqAiTaEdS+sjJyVKxbndYakGXb+35svo0MoLz6cSMupR45vWOYmCsCSkjPlWGpgxWJ0GLKAnW7RJB45tnXxdu0KAp1cWExphrUv0t88nhhxbhFaVJsVanV8FUiPx5w0Pa4gXEBHsbpeflApA4u5PaSFQgPNC6EZ9c1+4uQBDk3TYi4c+yulJvVk2PFaHHk1SdYdbpJ1JOx3rvtEIIozv1Amamyh/xl0CQ0VVN5lxVqunQIDAQAB",
+  "description": "在 Steam 创意工坊条目页一键将本地已下载的工坊文件打包为 ZIP 或 7Z，并通过浏览器下载接口保存到下载目录。",
+  "permissions": [
+    "nativeMessaging",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://steamcommunity.com/sharedfiles/filedetails/*",
+        "https://steamcommunity.com/workshop/filedetails/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Steam 创意工坊本地打包下载",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
